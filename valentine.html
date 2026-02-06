@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Valentine's Day</title>
+        <style>
+            body, html {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                height: 100%;
+                background: #111;
+                overflow: hidden;
+                font-family: Arial, sans-serif;
+            }
+
+            .heart-text {
+                position: absolute;
+                transform: translate(-50%, -50%);
+                color: #ff69a0;
+                font-size: 20px;
+                font-weight: bold;
+                text-shadow: 0 0 5px #ff69a0, 0 0 10px #ff69a0, 0 0 20px #ff69a0;
+            }
+        </style>
+        </head>
+        <body>
+
+            <script>
+                const total = 70;
+                const texts = [];
+                const offsetX = window.innerWidth / 2;
+                const offsetY = window.innerHeight / 2 - 50;
+                const scale = Math.min(window.innerWidth, window.innerHeight) / 30;
+
+                for (let i = 0; i < total; i++) {
+                   const span = document.createElement('span');
+                    span.className = 'heart-text';
+                    span.innerText = 'I Love You';
+                    document.body.appendChild(span);
+                    texts.push(span);
+                }
+
+                function animateHeart() {
+                    const t = Date.now() / 1000;
+                    const rotation = t * 0.15;
+
+                    texts.forEach((span, i) => {
+                        const angle = (i / total) * Math.PI * 2 + rotation;
+                        const x = 18 * Math.pow(Math.sin(angle), 3);
+                        const y = 13 * Math.cos(angle) - 5 * Math.cos(2 * angle) - 2 * Math.cos(3 * angle) - Math.cos(4 * angle);
+
+                        span.style.left = offsetX + x * scale + 'px';
+                        span.style.top = offsetY - y * scale + 'px';
+                    });
+
+                    requestAnimationFrame(animateHeart);
+                }
+
+                animateHeart();
+            </script>
+
+
+        </body>
+</html> 
